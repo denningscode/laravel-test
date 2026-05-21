@@ -24,27 +24,27 @@
                     @foreach ($tasks as $task)
                         <article class="flex flex-col gap-4 rounded-2xl border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <p class="text-base font-semibold {{ $task->is_completed ? 'text-slate-400 line-through' : 'text-slate-900' }}">
-                                    {{ $task->title }}
+                                <p class="text-base font-semibold {{ $task['is_completed'] ? 'text-slate-400 line-through' : 'text-slate-900' }}">
+                                    {{ $task['title'] }}
                                 </p>
                                 <p class="mt-1 text-sm text-slate-500">
-                                    Created {{ $task->created_at?->diffForHumans() ?? 'just now' }}
+                                    Created {{ \Illuminate\Support\Carbon::parse($task['created_at'])->diffForHumans() }}
                                 </p>
                             </div>
 
                             <div class="flex flex-wrap gap-3">
-                                <form method="POST" action="{{ route('tasks.toggle', $task) }}">
+                                <form method="POST" action="{{ route('tasks.toggle', $task['id']) }}">
                                     @csrf
                                     @method('PATCH')
                                     <button
                                         type="submit"
-                                        class="rounded-full px-4 py-2 text-sm font-semibold transition {{ $task->is_completed ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' }}"
+                                        class="rounded-full px-4 py-2 text-sm font-semibold transition {{ $task['is_completed'] ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' }}"
                                     >
-                                        {{ $task->is_completed ? 'Mark Pending' : 'Mark Complete' }}
+                                        {{ $task['is_completed'] ? 'Mark Pending' : 'Mark Complete' }}
                                     </button>
                                 </form>
 
-                                <form method="POST" action="{{ route('tasks.destroy', $task) }}">
+                                <form method="POST" action="{{ route('tasks.destroy', $task['id']) }}">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="rounded-full bg-rose-100 px-4 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-200">
@@ -60,7 +60,7 @@
 
         <aside class="rounded-3xl bg-slate-900 p-6 text-white shadow-xl">
             <h2 class="text-xl font-semibold">New Task</h2>
-            <p class="mt-2 text-sm text-slate-300">Add a task with a short and clear title.</p>
+            <p class="mt-2 text-sm text-slate-300">Add a task with a short and clear title. Tasks are stored in the session only.</p>
 
             <form method="POST" action="{{ route('tasks.store') }}" class="mt-6 space-y-4">
                 @csrf

@@ -44,7 +44,7 @@
             <div>
                 <h2 class="text-xl font-semibold text-slate-900">Task Management</h2>
                 <p class="mt-2 text-sm text-slate-600">
-                    View tasks, add new ones, toggle completion, and delete entries from a simple Blade interface.
+                    View tasks, add new ones, toggle completion, and delete entries from a simple Blade interface with no database required.
                 </p>
             </div>
 
