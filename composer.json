@@ -1,10 +1,10 @@
 {
-    "name": "mini-tasks/app",
+    "name": "hello-world/app",
     "type": "project",
-    "description": "Mini Tasks - a simple Laravel test application.",
+    "description": "Hello World - a simple Laravel test application.",
     "keywords": [
         "laravel",
-        "tasks"
+        "hello-world"
     ],
     "license": "MIT",
     "require": {
